@@ -1,74 +1,39 @@
-# Deep Learning & AI Portfolio
+# Deep-learning
 
-A collection of machine learning, deep learning, and AI engineering projects, ranging from LLM safety research to reinforcement learning and full-stack AI applications.
+Deep learning and AI engineering projects, from a GPT-2 written in PyTorch to agents that run in the cloud. Each folder stands on its own, with its own README or a commented script.
 
-## 🏆 Featured Projects
+## Start here
 
-### 1. [Fantasy Football Extension](fantasy-football-extension/)
-**Stack:** Python, Flask, Transformers, Chrome Extension
-Transformer-powered fantasy football predictions with a browser extension overlay.
-- **Key Features:** Position-specific Transformer models, real-time API, Chrome/Edge extension for Yahoo/ESPN.
-- **Tech:** FT-Transformer, Temporal Transformer, Flask, JavaScript.
+| Project | What it does | Built with |
+|---|---|---|
+| **[Fantasy football](fantasy-football-extension/)** | Predicts weekly points with a separate transformer for each position, serves them from an API, and shows them on Yahoo and ESPN through a browser extension | PyTorch, FT-Transformer, Flask, Chrome extension |
+| **[Research assistant](Agents/research-assistant/)** | Scrapes arXiv, embeds the papers, finds the relevant ones and emails a summary each week from a scheduled AWS container | Pinecone, sentence-transformers, Ollama, AWS ECS, Docker |
+| **[Atari DQN](RL-atari/)** | A Deep Q-Network with experience replay, a target network and frame stacking. Beats the human baseline on Breakout and Pong | PyTorch, Gymnasium |
+| **[GPT-2](GPT2/)** | GPT-2 in one file: attention, training loop and loading of OpenAI's weights, following Andrej Karpathy's nanoGPT | PyTorch |
+| **[Self-improving LLM](learning-LLM/)** | A chat model that asks for feedback and fine-tunes itself on the answers you liked | LoRA, QLoRA, TinyLlama |
 
-### 2. [AI Agents & Pipelines](agents/)
-**Stack:** LangChain, LangGraph, AutoGen
-A collection of agentic workflows and a research assistant pipeline.
-- **Key Features:** Multi-agent chat (AutoGen), ReAct/RAG patterns (LangChain), and an end-to-end PDF research assistant.
-- **Demos:** Automated research summaries, tool-using agents.
+## Everything else
 
-### 3. [Atari Reinforcement Learning](rl-atari/)
-**Stack:** PyTorch, Gymnasium
-Implementation of Deep Q-Networks (DQN) to master Atari games.
-- **Key Features:** Experience replay, target networks, frame stacking.
-- **Performance:** Beats human baseline on Breakout and Pong.
+| Area | Projects |
+|---|---|
+| **Agents** | [LangChain and LangGraph patterns](Agents/LangChainAgents/) (ReAct, RAG, multimodal) · [AutoGen multi-agent chat](Agents/AutogenAgents/) |
+| **Vision** | [Pneumonia detection from chest X-rays](CNN-xray/) (VGG16 transfer learning) · [GAN on CIFAR-10](gan-test/) |
+| **Forecasting** | [Stock forecasting web app](stock-website/) · [LSTM for a single stock](LSTM-stock/) · [Tournament win predictor](rankings-predictor/) |
+| **Alignment and interpretability** | [DPO and TransformerLens experiments](mechanistic-interpretability/) |
+| **Other models** | [Spiking neural networks](SNN/) · [Q-learning on CartPole](gym-test/) |
+
+## Run a project
+
+```bash
+git clone https://github.com/MERC13/Deep-learning.git
+cd Deep-learning/RL-atari        # or any other folder
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Then follow that folder's README. A few small experiments have no `requirements.txt`; their imports are at the top of the script.
 
 ---
 
-## 📂 Project Index
-
-| Project | Description | Tech Stack |
-|---------|-------------|------------|
-| **[Agents](agents/)** | LangChain & AutoGen demos, research assistant pipeline. | LangChain, AutoGen |
-| **[CNN X-Ray](cnn-xray/)** | Chest X-ray classification using Transfer Learning (VGG16). | PyTorch/Keras, CNN |
-| **[Fantasy Football](fantasy-football-extension/)** | Browser extension & API for fantasy football overlays. | Flask, JS, Transformers |
-| **[GAN Test](gan-test/)** | Generative Adversarial Network experiments on CIFAR-10. | PyTorch, GAN |
-| **[GPT-2 Experiments](gpt2/)** | Text generation and fine-tuning experiments. | Transformers, PyTorch |
-| **[Gym Test](gym-test/)** | Simple RL algorithms (Q-learning) on CartPole. | Gymnasium, RL |
-| **[Learning LLM](learning-llm/)** | Utilities for LLM fine-tuning and LoRA. | PEFT, Transformers |
-| **[LSTM Stock](lstm-stock/)** | Time-series forecasting experiments. | TensorFlow, LSTM |
-| **[Mechanistic Interpretability](mechanistic-interpretability/)** | Transformer Lens and DPO experiments. | TransformerLens, PyTorch |
-| **[Rankings Predictor](rankings-predictor/)** | Tournament ranking prediction model. | Keras, Pandas |
-| **[SNN](snn/)** | Spiking Neural Network experiments. | SNN |
-
-## 🛠️ General Setup
-
-Most projects are self-contained. To get started:
-
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/yourusername/Deep-learning.git
-    cd Deep-learning
-    ```
-
-2.  **Navigate to a project:**
-    ```bash
-    cd agentic-misalignment
-    ```
-
-3.  **Create a virtual environment:**
-    ```bash
-    python -m venv .venv
-    # Windows
-    .venv\Scripts\activate
-    # Mac/Linux
-    source .venv/bin/activate
-    ```
-
-4.  **Install dependencies:**
-    ```bash
-    pip install -r requirements.txt
-    ```
-
-## 🤝 Contributing
-
-Open to collaboration! Please open an issue or submit a PR for any improvements.
+By [Jonah Cha](https://github.com/MERC13). See also [my site](https://merc13.github.io/personal-website/).
